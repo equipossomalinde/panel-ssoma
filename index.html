@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Panel SSOMA | Linde High Lift Chile</title>
+<style>
+:root{--rojo:#AA0020;--rojo2:#86001A;--azul:#00558C;--azul2:#E4EFF6;--verde:#77B342;--amar:#FFC72C;--tinta:#1D2730;--gris:#55626D;--linea:#D5DDE3;--fondo:#EEF2F5;--blanco:#fff}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font:16px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--tinta);background:var(--fondo)}
+h1,h2,h3,p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--amar);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+header{background:var(--rojo);color:#fff}
+.cab{max-width:1440px;margin:auto;padding:18px 24px 0;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.marca{flex:1 1 280px}.marca h1{font-size:25px;line-height:1.15;font-weight:700}.marca p{opacity:.9;margin-top:2px}
+.btn{border:2px solid transparent;border-radius:6px;padding:11px 20px;font-weight:600;min-height:48px;background:var(--azul);color:#fff}
+.btn:hover{filter:brightness(1.1)}
+.btn.claro{background:#fff;color:var(--rojo)}
+.btn.borde{background:transparent;border-color:#fff;color:#fff}
+.btn.sec{background:#fff;border-color:var(--azul);color:var(--azul)}
+.btn.rojo{background:var(--rojo)}
+.btn[disabled]{opacity:.55;cursor:wait}
+.menu{position:relative}.menu ul{position:absolute;right:0;top:calc(100% + 6px);z-index:20;list-style:none;margin:0;padding:6px;background:#fff;color:var(--tinta);border:1px solid var(--linea);border-radius:6px;min-width:300px;box-shadow:0 12px 30px #1d273033}
+.menu li button{width:100%;text-align:left;border:0;background:none;padding:12px 14px;border-radius:4px}.menu li button:hover{background:var(--azul2)}
+.tabs{max-width:1440px;margin:18px auto 0;padding:0 24px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.tabs button{border:0;background:var(--rojo2);color:#fff;padding:15px 18px;font-size:17px;font-weight:600;border-radius:8px 8px 0 0;text-align:left}
+.tabs button:hover{background:#700015}
+.tabs button[aria-selected=true]{background:var(--fondo);color:var(--rojo)}
+.aviso{background:#FFF1C9;border-bottom:1px solid #E8C766;padding:10px 24px;text-align:center}
+.aviso button{margin-left:10px;background:none;border:0;text-decoration:underline;font-weight:600}
+.cuerpo{max-width:1440px;margin:auto;padding:22px 24px 60px;display:grid;grid-template-columns:236px minmax(0,1fr);gap:26px;align-items:start}
+aside{position:sticky;top:14px}
+aside h2{font-size:17px;margin-bottom:4px}aside p{color:var(--gris);font-size:14px}
+.mapa{display:block;width:100%;height:auto;margin-top:10px}
+.mapa path{fill:#C9D5DD}
+.mapa g{cursor:pointer}.mapa text{font-size:12.5px;fill:var(--tinta)}
+.mapa g.sel text{font-weight:700;fill:var(--rojo)}
+.mapa .pt{fill:var(--azul);stroke:#fff;stroke-width:2}.mapa .falta .pt{fill:#fff;stroke:var(--rojo);stroke-width:3}.mapa .sel .pt{stroke:var(--amar);stroke-width:4}
+.ley{font-size:14px;color:var(--gris);display:flex;gap:14px;flex-wrap:wrap;margin-top:6px}.ley i{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--azul);margin-right:5px}.ley i.f{background:#fff;border:3px solid var(--rojo)}
+.filtros{display:flex;gap:14px;align-items:end;flex-wrap:wrap;margin-bottom:18px}
+.filtros label{font-size:14px;color:var(--gris);display:block}
+select,input,textarea{border:1px solid #8F9DA8;border-radius:6px;background:#fff;padding:10px 12px;min-height:46px;width:100%}
+.filtros select{min-width:130px;font-weight:600}
+.seg{display:inline-flex;border:1px solid #8F9DA8;border-radius:6px;overflow:hidden;background:#fff}.seg button{border:0;background:none;padding:10px 16px;min-height:44px}.seg button[aria-pressed=true]{background:var(--azul);color:#fff;font-weight:600}
+.estado{margin-left:auto;font-weight:600;padding:10px 0;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));background:#fff;border:1px solid var(--linea);border-radius:8px;margin-bottom:20px}
+.kpi{padding:16px 20px;border-left:1px solid var(--linea)}.kpi:first-child{border-left:0}
+.kpi b{display:block;font-size:34px;line-height:1.15;font-weight:700;color:var(--azul)}.kpi b.al{color:var(--rojo)}.kpi small{color:var(--gris);font-size:14px;display:block}
+.rejilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:18px}
+.bloque{background:#fff;border:1px solid var(--linea);border-radius:8px;padding:18px 20px;min-width:0}
+.bloque.ancho{grid-column:1/-1}
+.bloque h3{font-size:18px;line-height:1.3}.bloque .sub{color:var(--gris);font-size:14px;margin:2px 0 14px}
+.tit{display:flex;justify-content:space-between;gap:14px;align-items:baseline}.tit strong{font-size:25px;color:var(--azul);white-space:nowrap}
+.fila{display:grid;grid-template-columns:112px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:36px}
+.pista{height:18px;position:relative;background:#EDF1F4;border-radius:0 4px 4px 0}.pista i{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--azul)}
+.pista u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--tinta)}
+.fila .v{text-align:right;font-weight:600;min-width:64px;font-variant-numeric:tabular-nums}.fila .v small{font-weight:400;color:var(--gris)}
+.v.b{color:#3C6B14}.v.m{color:#7A5600}.v.r{color:var(--rojo)}
+.subir{grid-column:2/-1;justify-self:start;border:1px dashed var(--rojo);background:#FCF1F3;color:var(--rojo);font-weight:600;border-radius:5px;padding:5px 14px;min-height:34px}.subir:hover{background:#F7DDE2}
+.pie{border-top:1px solid var(--linea);margin-top:12px;padding-top:10px;font-size:14px;color:var(--gris)}
+.tabla{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:9px 10px;border-bottom:1px solid var(--linea);text-align:right;white-space:nowrap}th{font-size:14px;color:var(--gris);font-weight:600}th:first-child,td:first-child,.iz{text-align:left!important}td.w{white-space:normal;min-width:220px}
+.hitos{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px 26px}.hitos h4{margin:0 0 4px;font-size:16px;color:var(--azul)}
+.cols{display:flex;align-items:flex-end;gap:2.2%;height:210px;padding-top:22px}.cols div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;min-width:0}.cols i{width:100%;max-width:46px;background:var(--azul);border-radius:4px 4px 0 0}.cols .on i{background:var(--rojo)}.cols b{font-size:14px}.cols span{font-size:13px;color:var(--gris);margin-top:5px;white-space:nowrap}
+/* carga */
+dialog{border:0;padding:0;width:min(860px,100vw);max-width:100vw;max-height:100dvh;border-radius:10px;color:var(--tinta);font-size:18px}
+dialog::backdrop{background:#1D2730B3}
+.dcab{background:var(--rojo);color:#fff;padding:16px 22px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:3}.dcab h2{font-size:22px;flex:1}.dcab button{background:none;border:2px solid #fff;color:#fff;border-radius:6px;padding:8px 14px;font-weight:600;min-height:44px}
+.dcue{padding:24px 26px 28px}.dcue>p+*{margin-top:14px}
+.dcue h3{font-size:22px;margin-bottom:6px}
+.grande input{font-size:24px;padding:14px;min-height:60px}
+.op{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:14px}
+.op button{border:2px solid var(--linea);background:#fff;border-radius:8px;padding:18px;text-align:left;min-height:92px}.op button:hover{border-color:var(--azul);background:var(--azul2)}.op b{display:block;font-size:20px}.op small{font-size:16px;color:var(--gris)}.op .fal{color:var(--rojo);font-weight:600}.op .ok{color:#3C6B14;font-weight:600}
+.per{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:420px;margin-top:8px}
+.campo{padding:15px 0;border-bottom:1px solid var(--linea);display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:6px 20px;align-items:start}
+.campo label,.campo .lab{font-weight:600}.campo .ay{color:var(--gris);font-size:16px;font-weight:400;display:block}
+.campo .ent{position:relative}.campo .ent input{font-size:22px;text-align:right;padding-right:52px}.campo .ent em{position:absolute;right:12px;top:13px;font-style:normal;color:var(--gris)}
+.campo .cal{font-size:16px;color:var(--gris);text-align:right;margin-top:4px}.campo .cal b{color:var(--azul)}
+.campo.lleno{grid-template-columns:1fr}
+.lnk{background:none;border:0;color:var(--azul);text-decoration:underline;padding:4px 0;font-size:16px;font-weight:600}
+.secc{margin-top:26px;font-size:19px!important;color:var(--rojo);border-bottom:3px solid var(--rojo);padding-bottom:4px}
+.nota{background:var(--azul2);border-left:5px solid var(--azul);padding:12px 16px}
+.nota.ojo{background:#FFF1C9;border-color:var(--amar)}.nota.mal{background:#FBE9EC;border-color:var(--rojo)}.nota.bien{background:#EDF6E3;border-color:var(--verde)}
+.acc{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.acc .btn{min-height:56px;font-size:18px;padding:12px 26px}
+.fijo{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--linea);margin:22px -26px -28px;padding:14px 26px}
+.rad{display:flex;gap:10px}.rad label{flex:1;border:2px solid var(--linea);border-radius:6px;padding:10px;text-align:center;cursor:pointer}.rad input{width:auto;min-height:0;margin-right:6px}.rad label:has(:checked){border-color:var(--azul);background:var(--azul2)}
+.vacio{padding:60px 20px;text-align:center}.vacio h2{margin-bottom:8px}
+@media(max-width:900px){.cuerpo{grid-template-columns:minmax(0,1fr);padding:16px}aside{position:static}.mapa,.ley{display:none}.chips{display:flex!important}.estado{margin-left:0}}
+.chips{display:none;gap:8px;flex-wrap:wrap;margin-top:10px}.chips button{border:1px solid #8F9DA8;background:#fff;border-radius:6px;padding:8px 12px;min-height:44px}.chips button[aria-pressed=true]{background:var(--azul);color:#fff}
+@media(max-width:620px){.cab,.tabs{padding-left:14px;padding-right:14px}.tabs{gap:4px}.tabs button{font-size:14px;padding:12px 8px;text-align:center}.cab .btn,.menu{flex:1}.menu .btn{width:100%}.menu ul{right:auto;left:0;min-width:280px}.fila{grid-template-columns:92px minmax(0,1fr) auto}.campo{grid-template-columns:1fr}.dcue{padding:18px 16px 22px}.fijo{margin:20px -16px -22px;padding:12px 16px}.kpi{border-left:0;border-top:1px solid var(--linea)}.kpi:first-child{border-top:0}}
+@media(prefers-reduced-motion:no-preference){.pista i{transition:width .25s}}
+</style>
+</head>
+<body>
+<header>
+  <div class="cab">
+    <div class="marca"><h1>Panel SSOMA</h1><p>Linde High Lift Chile</p></div>
+    <div class="menu"><button class="btn borde" id="bInf" aria-expanded="false" aria-haspopup="true">Crear informe</button>
+      <ul id="mInf" hidden><li><button data-inf="general">Informe general</button></li><li><button data-inf="acr">Solo acreditaciones</button></li><li><button data-inf="acc">Solo accidentados</button></li><li><button data-inf="con">Solo Consolidado Nacional</button></li></ul></div>
+    <button class="btn claro" id="bSub">Subir datos</button>
+  </div>
+  <div class="tabs" role="tablist" aria-label="Paneles">
+    <button role="tab" data-tab="acr">Acreditaciones y certificaciones</button>
+    <button role="tab" data-tab="acc">Listado de accidentados</button>
+    <button role="tab" data-tab="con">Consolidado Nacional SSOMA</button>
+  </div>
+</header>
+<div id="aviso" class="aviso" role="status" hidden></div>
+<div class="cuerpo">
+  <aside><h2>Sucursales</h2><p>Elija una para ver solo sus datos.</p><div id="mapa"></div></aside>
+  <main><div class="filtros" id="filtros"></div><div id="panel" role="tabpanel"></div></main>
+</div>
+<dialog id="dlg" aria-labelledby="dTit"><div class="dcab"><h2 id="dTit" tabindex="-1">Subir datos</h2><button id="dX">Cerrar</button></div><div class="dcue" id="dC"></div></dialog>
+<script src="config.js"></script>
+<script>
+'use strict';
+const CHILE={"d":"M112.1 21.2L112.9 21.0L114.8 20.8L116.7 20.8L119.1 20.0L121.7 18.6L123.4 16.5L124.1 14.6L124.1 12.9L123.3 10.8L123.1 9.3L124.0 8.6L126.4 8.3L128.3 6.9L129.7 5.6L130.1 7.8L132.7 10.6L133.6 13.7L134.2 14.2L137.8 15.7L137.9 16.1L137.3 16.7L136.8 17.5L137.2 18.6L137.8 20.0L138.1 21.4L138.4 22.8L138.9 25.0L139.1 26.9L140.1 29.8L140.3 31.6L140.3 32.7L141.0 33.8L142.4 35.0L144.3 36.3L145.9 37.8L147.0 38.8L148.4 39.6L149.5 40.4L149.9 40.9L150.0 41.3L149.6 41.7L147.9 43.7L145.5 46.6L145.5 47.0L147.8 49.1L148.2 50.0L148.2 51.2L147.4 52.6L144.9 53.1L144.4 53.5L144.3 53.9L144.9 54.6L144.8 56.0L145.7 57.5L145.2 58.1L144.3 58.8L144.3 59.5L144.6 60.3L145.6 60.9L149.3 63.1L149.6 63.4L149.6 63.6L148.1 65.1L147.9 66.0L148.0 67.5L148.2 68.5L148.7 68.9L150.6 69.3L153.0 72.7L155.2 75.9L155.2 78.6L155.4 81.7L156.9 84.2L157.1 86.2L157.5 88.5L159.3 89.9L160.0 92.6L160.1 94.0L160.0 95.0L161.4 97.9L161.5 100.5L161.1 102.3L161.2 103.3L161.4 104.0L162.5 104.7L163.0 105.1L164.7 105.2L167.1 105.3L171.4 104.6L174.6 104.0L178.2 107.3L176.7 111.8L174.2 119.0L172.2 124.6L171.9 125.3L171.5 126.4L167.4 128.0L161.2 130.3L158.1 131.5L154.2 133.1L153.3 134.3L152.1 135.0L150.8 135.9L150.4 136.8L149.2 137.5L148.2 139.6L148.2 141.3L148.8 142.4L150.0 142.9L150.4 144.3L150.7 145.3L151.6 146.0L151.4 146.6L150.7 147.1L149.4 147.3L148.6 148.7L147.5 152.1L147.4 153.3L148.5 156.4L149.1 158.0L150.7 164.0L151.0 165.6L148.8 167.9L147.9 169.3L147.5 170.5L147.5 171.5L147.7 172.4L149.6 175.2L151.8 177.7L152.8 179.0L152.8 180.8L152.3 181.8L151.2 182.2L148.6 182.9L147.5 183.9L146.4 184.1L145.3 183.2L144.1 183.4L142.6 184.1L142.1 185.9L140.8 188.8L139.6 189.6L138.8 191.9L137.3 195.1L136.6 197.0L136.3 198.4L134.7 199.3L133.0 201.1L131.7 202.9L131.2 203.4L130.1 203.5L129.4 205.1L126.9 207.5L126.3 210.2L125.4 211.7L125.3 214.3L123.9 219.2L123.6 220.2L122.2 221.0L120.3 222.9L119.7 224.3L120.6 228.4L121.6 232.5L121.7 234.5L121.3 237.1L121.0 238.3L121.7 238.7L122.9 239.0L123.3 240.0L122.4 240.7L122.0 242.0L121.1 243.4L118.3 244.0L117.3 243.5L116.9 243.9L117.1 244.9L116.5 246.1L115.0 249.3L114.1 252.2L113.5 253.5L113.7 254.5L114.2 255.2L114.2 255.7L113.5 256.4L112.7 257.5L111.9 257.7L111.1 257.4L110.2 258.0L110.0 259.4L109.5 261.2L109.3 263.2L108.9 265.8L110.0 267.6L111.5 270.9L112.6 271.7L113.8 271.6L114.8 272.2L115.3 273.0L114.6 274.4L113.3 274.6L113.2 275.4L113.6 277.1L114.0 278.7L115.3 279.5L115.8 281.8L116.9 282.5L116.8 285.4L118.0 288.7L119.2 289.7L119.8 290.2L119.5 291.6L118.4 292.8L118.2 294.7L118.6 296.0L119.9 297.3L120.9 297.5L122.3 296.9L123.7 297.5L123.9 298.7L124.1 299.7L123.4 301.0L122.5 303.4L122.3 305.8L122.5 309.5L122.9 312.4L123.0 314.2L123.1 315.0L122.6 315.5L121.3 315.8L120.2 315.9L119.2 316.4L119.0 317.3L118.3 318.8L117.5 319.9L116.2 321.5L115.3 323.2L114.6 324.4L114.7 325.1L114.2 326.6L113.7 327.9L112.6 332.0L111.2 332.9L110.0 333.3L109.5 333.9L109.9 335.0L111.2 335.3L111.6 336.2L111.4 337.7L112.2 339.0L112.1 340.6L112.9 343.6L112.2 345.6L112.4 347.3L112.4 348.9L111.4 350.3L109.3 350.5L108.2 351.7L106.3 353.0L106.1 354.1L105.7 355.1L104.9 355.4L103.7 355.4L102.7 355.6L101.3 356.8L99.8 357.5L99.4 358.5L99.6 359.7L98.8 360.5L97.7 361.9L97.1 363.4L97.7 364.8L98.4 367.3L98.6 368.4L97.7 370.5L97.0 371.9L97.7 373.6L98.2 374.5L97.7 376.7L97.3 378.0L97.6 380.4L99.0 383.1L100.3 385.5L100.5 388.4L100.8 390.6L101.4 393.1L102.8 394.0L103.8 394.8L103.6 396.0L102.8 397.4L101.8 398.5L99.1 398.8L97.0 399.8L95.3 400.4L94.0 401.3L93.1 402.1L92.6 403.0L92.9 407.1L92.7 408.6L91.8 410.8L91.0 412.5L90.6 413.0L90.6 413.7L90.4 414.5L89.4 414.6L88.2 414.3L87.4 414.5L86.9 415.1L87.3 416.4L87.8 418.7L88.5 419.7L88.3 420.5L88.0 422.2L87.2 423.5L86.0 423.5L85.3 424.1L85.0 425.1L85.3 426.3L86.9 427.3L87.3 428.0L87.1 428.9L85.9 429.2L85.2 429.9L84.6 431.5L83.7 433.3L82.8 434.6L82.6 436.4L83.9 438.3L83.8 440.2L83.6 445.7L83.6 447.6L83.9 450.7L83.4 451.5L83.2 452.3L84.5 454.6L85.9 458.2L86.3 459.7L86.1 460.7L84.1 461.5L82.5 461.9L81.6 461.3L80.9 461.5L80.2 462.6L79.4 463.5L79.0 464.3L79.9 465.4L80.4 467.5L79.4 468.5L78.7 469.5L79.0 470.8L79.2 473.2L78.6 477.1L79.5 478.5L80.4 479.2L83.4 480.0L85.7 480.4L86.3 481.7L86.0 482.8L85.0 483.3L83.3 483.7L83.3 485.4L84.7 487.1L86.3 488.2L86.6 489.3L86.6 490.3L85.5 491.2L87.0 493.2L87.7 494.5L87.0 495.5L85.9 497.0L85.1 497.8L85.1 498.6L84.8 500.3L84.7 501.9L85.0 502.9L94.5 503.7L96.7 504.0L98.0 505.0L97.7 506.2L96.6 507.5L95.8 509.9L93.9 510.3L92.0 509.7L90.0 509.9L88.2 510.1L85.7 510.1L82.3 510.4L80.2 510.1L80.1 511.0L80.6 512.5L85.1 513.0L89.3 513.9L55.0 513.9L57.1 513.6L60.5 512.8L67.1 509.4L68.3 506.8L68.6 503.9L65.4 503.1L62.1 501.2L59.3 500.2L56.9 498.9L57.4 497.0L57.7 493.9L60.7 493.2L62.1 489.0L60.1 485.7L60.6 483.3L63.3 481.2L63.7 479.8L64.4 478.2L66.7 478.0L66.8 477.2L66.6 475.6L65.1 473.7L65.0 471.2L66.5 468.2L68.8 468.3L69.2 468.2L67.6 466.4L66.3 464.4L66.5 463.6L67.7 462.9L69.2 462.5L70.8 463.5L73.1 466.8L73.4 466.0L72.5 462.6L71.8 458.5L69.3 459.0L67.2 458.7L66.3 458.1L65.5 457.1L66.3 456.0L67.0 455.1L68.6 454.1L72.1 453.7L74.5 452.3L75.3 449.5L74.5 449.8L73.2 452.3L70.9 453.1L69.8 453.0L68.5 452.5L65.8 450.4L64.4 449.9L63.0 449.8L61.8 450.4L58.7 454.1L57.4 454.8L51.9 455.0L50.0 454.6L47.8 454.1L48.0 453.1L48.7 452.1L49.9 451.6L50.0 451.1L48.3 450.9L46.4 449.9L45.4 448.6L45.1 446.2L43.4 442.5L43.0 439.8L44.2 437.9L46.8 430.5L47.7 426.7L49.1 423.3L49.1 421.1L52.7 419.1L54.1 417.9L57.2 411.1L57.7 407.5L52.7 396.3L51.9 394.2L51.7 391.6L52.9 387.2L53.1 385.5L52.0 383.1L49.2 379.2L49.2 377.2L50.3 375.2L49.2 372.6L49.8 371.0L50.4 369.8L54.8 370.5L56.8 370.1L57.9 369.4L58.7 367.3L59.1 364.0L59.4 362.6L59.8 360.5L61.9 359.7L62.7 357.7L64.5 355.0L66.3 347.4L68.2 345.5L70.1 343.3L69.3 340.1L70.6 338.7L71.6 337.6L72.6 335.6L73.9 333.7L77.1 331.1L77.9 327.8L80.4 322.2L80.8 318.6L81.6 316.1L81.4 313.9L82.9 311.1L84.3 308.8L84.8 307.5L88.0 304.4L88.5 301.9L87.3 300.2L87.3 297.6L86.4 294.0L88.5 292.7L89.4 291.7L92.1 286.0L91.9 283.7L92.6 280.9L90.9 277.6L90.6 270.2L89.6 264.5L88.0 258.4L88.2 255.1L87.1 250.9L87.1 248.4L87.9 242.9L93.1 239.5L94.1 235.6L94.7 230.3L94.5 226.5L94.0 224.8L91.5 222.0L90.8 216.9L91.3 215.6L93.4 214.2L94.9 212.2L95.7 209.2L97.3 206.8L97.9 201.0L99.1 196.4L99.8 194.7L101.9 192.7L102.3 192.2L102.6 190.6L102.5 187.0L102.8 184.8L104.4 180.4L104.7 178.4L106.5 173.8L106.9 170.6L107.7 168.9L107.4 167.0L107.9 162.7L106.7 160.2L106.4 158.8L107.9 154.4L109.1 153.3L110.7 151.3L111.5 148.9L111.6 147.5L109.4 140.2L109.1 137.7L109.6 131.9L110.4 128.2L110.2 125.2L110.4 123.7L110.8 121.7L112.3 119.4L112.6 117.8L112.1 117.1L110.3 116.2L108.8 114.1L108.7 112.0L109.2 110.5L109.3 108.4L111.5 107.9L112.7 106.7L113.8 104.5L115.2 99.1L115.8 92.4L116.7 88.3L117.2 86.3L117.7 82.1L118.6 79.4L118.7 76.9L118.6 75.0L116.5 65.2L116.5 61.6L117.4 56.0L117.4 48.2L117.2 46.4L116.4 44.6L116.2 42.3L114.9 38.2L113.7 30.1L113.7 25.8L113.2 22.2L112.1 21.2ZM47.1 483.7L45.6 484.1L44.3 484.2L42.9 483.9L40.4 483.9L38.0 483.2L35.8 482.2L35.2 481.6L35.4 480.7L37.1 478.8L38.6 475.1L39.7 469.7L38.8 467.7L38.9 466.9L39.3 465.9L39.4 464.8L39.4 463.8L39.6 462.8L41.3 460.8L41.5 459.8L41.5 458.8L42.3 456.8L42.1 456.1L41.5 455.5L42.0 455.0L47.9 456.5L51.8 456.9L52.0 458.5L52.8 459.7L53.3 461.9L53.8 462.4L53.5 463.9L51.7 464.6L51.9 466.1L52.9 467.4L51.4 467.9L49.8 468.2L49.4 468.6L48.2 468.9L46.8 469.6L47.2 470.3L49.0 471.8L51.0 472.9L52.2 474.5L53.6 476.1L52.9 477.2L51.6 478.7L49.4 479.6L47.5 480.3L47.8 482.7L47.1 483.7ZM47.8 503.1L46.8 503.9L45.3 504.0L43.0 505.0L42.7 505.8L42.7 506.7L44.3 507.9L45.0 509.3L46.0 511.3L46.7 513.3L46.6 513.9L35.9 512.7L34.6 511.8L33.0 509.6L30.7 507.8L33.4 506.6L33.0 504.6L34.5 503.9L36.8 503.1L38.5 503.7L40.1 503.5L40.8 503.0L40.6 500.9L41.1 499.2L42.8 498.4L44.6 498.3L45.3 499.2L46.2 500.1L48.5 500.9L48.4 501.8L47.8 503.1ZM62.3 510.2L57.6 511.7L55.3 511.2L54.4 510.1L53.9 509.2L53.4 507.7L54.2 506.8L55.9 505.6L56.6 504.9L56.9 504.0L56.8 503.1L57.0 502.3L58.0 502.0L61.5 502.9L65.1 504.3L66.4 505.2L66.6 506.0L65.1 507.6L64.0 509.0L62.3 510.2ZM22.5 512.3L22.0 512.6L21.4 512.5L20.9 511.9L20.5 510.9L21.2 510.5L21.7 510.5L22.3 511.1L22.6 511.9L22.5 512.3ZM29.7 488.5L26.9 488.9L26.3 488.3L26.3 487.8L26.8 487.5L28.2 487.2L29.1 487.5L29.6 488.0L29.7 488.4L29.7 488.5ZM49.8 511.0L49.2 511.2L48.6 511.2L48.0 510.5L47.8 509.7L46.6 508.5L46.2 507.9L46.2 507.2L46.9 506.1L48.0 505.9L48.7 505.9L49.6 507.1L49.8 508.4L50.1 509.7L49.8 511.0ZM46.4 492.6L46.8 493.5L45.9 493.7L44.5 493.5L43.8 494.2L43.5 494.4L40.4 493.7L39.9 493.4L39.9 492.5L43.3 492.4L45.4 491.8L45.7 491.9L46.4 492.6Z","pts":{"ANF":[112.5,119.3],"SCL":[107.3,298.8],"CCO":[96.2,328.9],"CCP":[61.1,363],"PMO":[63.2,449]}}
+;
+const API=(window.CONFIG_SSOMA&&window.CONFIG_SSOMA.direccion||'').trim();
+const DEMO=!API&&!!window.DATOS_DEMO;
+const SUC={ANF:'Antofagasta',SCL:'Santiago',CCO:'Curicó',CCP:'Concepción',PMO:'Puerto Montt',MAT:'Casa Matriz'},ORD=Object.keys(SUC);
+const MES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const CLAS={CTP:'CTP: accidente con tiempo perdido',STP:'STP: accidente sin tiempo perdido',Trayecto:'Accidente de trayecto','Enfermedad profesional':'Enfermedad profesional','No calificado':'No calificado (NO CAT)','No Ley':'No Ley','Primeros auxilios':'Primeros auxilios',Vehicular:'Vehicular',Otro:'Otro'};
+const $=s=>document.querySelector(s),esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const nf=(v,d=0)=>Number(v).toLocaleString('es-CL',{minimumFractionDigits:0,maximumFractionDigits:d});
+const pct=v=>nf(v*100,1)+'%';
+const hoy=new Date(),HY=hoy.getFullYear(),HM=hoy.getMonth()+1;
+let D=null,V=new Map(),CAT={},E={tab:'con',suc:'',y:HY,m:HM,modo:'acum',per:{}},SES=null,DET=null;
+
+/* ---------- datos ---------- */
+function indexar(d){D=d;V=new Map();d.datos.forEach(r=>{if(r[4]!=='')V.set(r[0]+'|'+r[1]+'|'+r[2]+'|'+r[3],Number(r[4]))});CAT={};d.catalogo.forEach(c=>CAT[c[0]]={id:c[0],panel:c[1],sec:c[2],nom:c[3],u:c[4],regla:c[5],n:+c[6],req:c[7]==='Sí',def:c[8]})}
+const val=(y,m,s,id)=>V.get(y+'|'+m+'|'+s+'|'+id);
+const aplica=(id,s)=>ORD.indexOf(s)<CAT[id].n;
+const idsDe=(panel,s,soloReq)=>Object.values(CAT).filter(c=>c.panel===panel&&aplica(c.id,s)&&(!soloReq||c.req)).map(c=>c.id);
+function acum(y,m,s,id){const r=CAT[id].regla;if(r==='ÚLTIMO')return val(y,m,s,id);let t=0,n=0;for(let k=1;k<=m;k++){const v=val(y,k,s,id);if(v!=null){t+=v;n++}}return n?(r==='PROMEDIO'?t/n:t):undefined}
+/** Valor a mostrar. Si el mes elegido no está cargado devuelve undefined: ese espacio dirá "Subir datos". */
+const ver=(s,id,modo=E.modo,y=E.y,m=E.m)=>val(y,m,s,id)==null?undefined:(modo==='mes'?val(y,m,s,id):acum(y,m,s,id));
+function nac(id,ss,modo){const v=ss.filter(s=>aplica(id,s)).map(s=>ver(s,id,modo)).filter(x=>x!=null);if(!v.length)return undefined;const t=v.reduce((a,b)=>a+b,0);return CAT[id].regla==='PROMEDIO'?t/v.length:t}
+const PAN={acr:'Acreditaciones',acc:'Accidentados',con:'Consolidado'};
+const accInf=(y,m,s)=>y<2026||val(y,m,s,'ACC_MES')!=null;
+function estado(panel,y,m,s){if(panel==='Accidentados')return accInf(y,m,s)?'ok':'falta';const q=idsDe(panel,s,true);if(!q.length)return 'na';const n=q.filter(i=>val(y,m,s,i)!=null).length;return !n?'falta':n<q.length?'parcial':'ok'}
+const casos=(s,modo=E.modo,y=E.y,m=E.m)=>D.acc.filter(a=>a[0]===y&&(modo==='mes'?a[1]===m:a[1]<=m)&&(!s||a[2]===s));
+function sin(s,modo=E.modo,y=E.y,m=E.m){const c=casos(s,modo,y,m),k=c.filter(a=>a[8]==='Sí');let dp=k.reduce((t,a)=>t+Number(a[5]||0),0);if(modo!=='mes')dp+=D.acc.filter(a=>a[0]===y-1&&a[8]==='Sí'&&(!s||a[2]===s)).reduce((t,a)=>t+Number(a[6]||0),0);
+ const ss=s?[s]:ORD,ms=modo==='mes'?[m]:Array.from({length:m},(_,i)=>i+1);let hh=0,comp=true,dot=0;ss.forEach(x=>{ms.forEach(q=>{const h=val(y,q,x,'SIN_HHT');h==null?comp=false:hh+=h});const d=val(y,m,x,'SIN_DOT');d==null?comp=false:dot+=d});
+ const r={ctp:k.length,stp:c.filter(a=>a[4]==='STP'&&a[3]==='Propio').length,dp,tray:c.filter(a=>a[4]==='Trayecto').length,tot:c.length};
+ if(comp&&hh){r.ta=k.length/dot*100;r.tf=k.length/hh*1e6;r.tg=dp/hh*1e6}return r}
+function ultimo(tab){let b=null;for(let y=HY;y>=2023&&!b;y--)for(let m=(y===HY?HM:12);m>=1;m--){const ss=ORD.filter(s=>tab==='acr'?s!=='MAT':true);const ok=tab==='acc'?ss.every(s=>val(y,m,s,'ACC_MES')!=null):ss.filter(s=>['ok','parcial'].includes(estado(PAN[tab],y,m,s))).length>=ss.length/2;if(ok){b={y,m};break}}return b||{y:HY,m:HM}}
+
+/* ---------- red ---------- */
+async function pedir(o){
+ if(DEMO)return demo(o);
+ const c=new AbortController(),t=setTimeout(()=>c.abort(),45000);
+ try{const r=await fetch(API,o?{method:'POST',body:JSON.stringify(Object.assign(SES&&o.accion!=='entrar'?{token:SES.token}:{},o)),headers:{'Content-Type':'text/plain;charset=utf-8'},signal:c.signal}:{signal:c.signal,cache:'no-store'});
+  let j;try{j=await r.json()}catch(e){throw new Error('La planilla no respondió como se esperaba. Avise a Francia.')}
+  if(!j.ok){const e=new Error(j.error||'No se pudo completar la operación.');e.cod=j.cod;throw e}return j}
+ catch(e){if(e.name==='AbortError'||e instanceof TypeError)throw new Error('No hay conexión con la planilla. Revise internet e intente de nuevo.');throw e}finally{clearTimeout(t)}}
+async function demo(o){await new Promise(r=>setTimeout(r,250));if(!o)return{ok:true,data:window.DATOS_DEMO};
+ if(o.accion==='entrar'){if(o.clave.trim().toLowerCase()!=='demo')throw new Error('La clave no es correcta. En esta demostración, la clave es: demo');return{ok:true,token:'demo',perfil:{nombre:'Juan',todas:true,sucursales:ORD}}}
+ if(o.accion==='detalle')throw new Error('En la demostración no se incluyen nombres. Se verán cuando la página esté conectada a la planilla.');
+ if(o.accion==='guardarMes'){const cf=[],nw=[];for(const[k,v]of Object.entries(o.valores)){const a=val(o.anio,o.mes,o.sucursal,k);if(a==null)nw.push([k,v]);else if(a!==v)cf.push({id:k,nombre:CAT[k].nom,unidad:CAT[k].u,anterior:a,nuevo:v})}
+  const h=o.hitos||{},hn=[];[['hito','Hito relevante'],['foco','Foco próximo']].forEach(([k,t])=>{if(!h[k])return;const p=D.hitos.find(x=>x[0]===o.anio&&x[1]===o.mes&&x[2]===o.sucursal&&x[3]===t);if(!p)hn.push([o.anio,o.mes,o.sucursal,t,h[k]]);else if(p[4]!==h[k])cf.push({nombre:t,unidad:'texto',anterior:p[4],nuevo:h[k],p})});
+  if(cf.length&&!o.confirmar)return{ok:true,existe:true,conflictos:cf,nuevos:nw.length+hn.length};
+  nw.forEach(([k,v])=>D.datos.push([o.anio,o.mes,o.sucursal,k,v]));cf.forEach(c=>{if(c.p)c.p[4]=c.nuevo;else D.datos.find(r=>r[0]===o.anio&&r[1]===o.mes&&r[2]===o.sucursal&&r[3]===c.id)[4]=c.nuevo});D.hitos.push(...hn);return{ok:true,guardados:nw.length+hn.length+cf.length,nuevos:nw.length+hn.length,reemplazados:cf.length}}
+ const d=o.datos,y=+d.fecha.slice(0,4),m=+d.fecha.slice(5,7);
+ if(o.accion==='accidente'){const cu=d.tipo==='Propio'&&(d.clasificacion==='CTP'||d.acogida)?'Sí':'No';D.acc.push([y,m,d.sucursal,d.tipo,d.clasificacion,d.dias,0,d.fatal?'Sí':'No',cu]);if(val(y,m,d.sucursal,'ACC_MES')==null)D.datos.push([y,m,d.sucursal,'ACC_MES',1])}
+ if(o.accion==='vehiculo')D.veh.push([y,m,d.sucursal,d.tipoEvento]);return{ok:true,guardados:1,nuevos:1,reemplazados:0}}
+async function cargar(){
+ if(!API&&!DEMO){$('#panel').innerHTML='<div class="vacio"><h2>Falta conectar la planilla</h2><p>Pegue la dirección de la aplicación web en el archivo config.js.</p></div>';return}
+ if(!D)$('#panel').innerHTML='<div class="vacio" role="status"><h2>Cargando datos</h2><p>Puede tardar unos segundos.</p></div>';
+ try{const r=await pedir();const p=!D;indexar(r.data);if(p){['acr','acc','con'].forEach(t=>E.per[t]=ultimo(t));Object.assign(E,E.per[E.tab])}
+  const a=$('#aviso');a.hidden=!DEMO;if(DEMO)a.textContent='Demostración con sus datos reales. Los cambios no se guardan. Clave para probar la carga: demo';pintar()}
+ catch(e){const a=$('#aviso');a.hidden=false;a.innerHTML=esc(e.message)+'<button id="re">Reintentar</button>';$('#re').onclick=cargar;if(!D)$('#panel').innerHTML='<div class="vacio"><h2>No se pudieron cargar los datos</h2><p>'+esc(e.message)+'</p></div>'}}
+
+/* ---------- panel ---------- */
+const lista=()=>E.suc?[E.suc]:ORD;
+function pintar(){
+ document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===E.tab));
+ pintarMapa();pintarFiltros();$('#panel').innerHTML={acr:pAcr,acc:pAcc,con:pCon}[E.tab]();}
+function pintarMapa(){
+ const p=PAN[E.tab],off={ANF:0,SCL:-9,CCO:11,CCP:4,PMO:0,MAT:0},pts=Object.assign({},CHILE.pts,{MAT:[CHILE.pts.SCL[0]+7,CHILE.pts.SCL[1]-15]});
+ const g=ORD.map(s=>{const e=estado(p,E.y,E.m,s),[x,y]=pts[s],ty=y+off[s]+(s==='SCL'?6:s==='MAT'?-7:0);return `<g data-suc="${s}" class="${E.suc===s?'sel':''} ${e==='falta'||e==='parcial'?'falta':''}" role="button" tabindex="0" aria-pressed="${E.suc===s}" aria-label="${SUC[s]}${e==='falta'?', faltan datos':''}"><rect x="${x-12}" y="${ty-13}" width="150" height="25" fill="transparent"/><path d="M${x+7} ${y}L147 ${ty}" style="fill:none;stroke:#8F9DA8;stroke-width:1"/><circle class="pt" cx="${x}" cy="${y}" r="7"/><text x="150" y="${ty+4}">${SUC[s]}</text></g>`}).join('');
+ $('#mapa').innerHTML=`<svg class="mapa" viewBox="20 0 225 495" role="group" aria-label="Mapa de sucursales"><path d="${CHILE.d}"/>${g}</svg><div class="ley"><span><i></i>Al día</span><span><i class="f"></i>Faltan datos</span></div>${E.suc?'<button class="lnk" data-suc="">Ver todas las sucursales</button>':''}<div class="chips"><button data-suc="" aria-pressed="${!E.suc}">Todas</button>${ORD.map(s=>`<button data-suc="${s}" aria-pressed="${E.suc===s}">${SUC[s]}</button>`).join('')}</div>`}
+function pintarFiltros(){
+ const y0={acr:2023,acc:2021,con:2026}[E.tab],ys=[];for(let y=Math.max(HY,2026);y>=y0;y--)ys.push(y);
+ const maxM=E.y===HY?HM:12,p=PAN[E.tab],q=ORD.filter(s=>estado(p,E.y,E.m,s)!=='na'),f=q.filter(s=>estado(p,E.y,E.m,s)!=='ok');
+ $('#filtros').innerHTML=`<div><label for="fm">Mes</label><select id="fm">${MES.map((n,i)=>i<maxM?`<option value="${i+1}" ${i+1===E.m?'selected':''}>${n}</option>`:'').join('')}</select></div><div><label for="fy">Año</label><select id="fy">${ys.map(y=>`<option ${y===E.y?'selected':''}>${y}</option>`).join('')}</select></div>${E.tab==='acr'?'':`<div><span class="sr">Período</span><div class="seg" role="group" aria-label="Período"><button data-modo="acum" aria-pressed="${E.modo==='acum'}">Acumulado del año</button><button data-modo="mes" aria-pressed="${E.modo==='mes'}">Solo el mes</button></div></div>`}<div class="estado">${f.length?`<span style="color:var(--rojo)">Faltan datos de ${f.length} de ${q.length} sucursales</span>`:'<span style="color:#3C6B14">Todas las sucursales al día</span>'}</div>`}
+const boton=(s,p)=>`<button class="subir" data-ir="${s}|${p}">Subir datos</button>`;
+/** Barras por sucursal. o: {id, tipo:'n'|'pct', de:id2, metas:{}, dec} */
+function barras(o){const ss=lista().filter(s=>o.get?(!o.n||ORD.indexOf(s)<o.n):aplica(o.id,s));if(!ss.length)return `<p class="sub">Este indicador no aplica a ${SUC[E.suc]}.</p>`;
+ const g=o.get||(s=>ver(s,o.id)),vs=ss.map(g),meta=o.meta||(()=>undefined),mx=o.pct?Math.max(1.2,...vs.filter(x=>x!=null)):Math.max(1,...ss.map((s,i)=>Math.max(vs[i]||0,meta(s)||0)));
+ return ss.map((s,i)=>{const v=vs[i];if(v==null)return `<div class="fila"><span>${SUC[s]}</span>${boton(s,o.panel||'con')}</div>`;
+  const c=o.sem?(v>=.9995?'b':v>=.9?'m':'r'):'',col={b:'var(--verde)',m:'var(--amar)',r:'var(--rojo)'}[c]||'var(--azul)',mt=meta(s),t=o.txt?o.txt(s,v):o.pct?pct(v):nf(v,o.dec||0);
+  return `<div class="fila"><span>${SUC[s]}</span><div class="pista" title="${SUC[s]}: ${esc(t.replace(/<[^>]+>/g,''))}"><i style="width:${v/mx*100}%;background:${col}"></i>${mt?`<u style="left:calc(${mt/mx*100}% - 1px)"></u>`:''}</div><span class="v ${c}">${t}</span></div>`}).join('')}
+const bloque=(t,sub,tot,html,pie,ancho)=>`<section class="bloque ${ancho?'ancho':''}"><div class="tit"><h3>${t}</h3>${tot!=null?`<strong>${tot}</strong>`:''}</div><p class="sub">${sub}</p>${html}${pie?`<div class="pie">${pie}</div>`:''}</section>`;
+const per=()=>(E.modo==='mes'?`${MES[E.m-1]} ${E.y}`:`Enero a ${MES[E.m-1].toLowerCase()} de ${E.y}`).replace('Enero a enero','Enero');
+function antes(sec,ind,p){if(E.suc)return '';const h=D.hist.filter(x=>x[1]==='NACIONAL'&&x[2].includes(sec)&&x[3]===ind&&x[0]<E.y).sort((a,b)=>b[0]-a[0]).slice(0,3);return h.length?'Años anteriores completos: '+h.map(x=>`${x[0]}: <b>${p?pct(x[5]):nf(x[5],1)}</b>`).join(', '):''}
+const metaDe=(id,s)=>{const m=D.metas.find(x=>x[0]===E.y&&x[1]===s&&x[2]===id);return m?+m[3]:undefined};
+function pCon(){const ss=lista(),t=(id,f)=>{const v=nac(id,ss);return v==null?null:f?f(v):nf(v,1)};
+ const semTxt='La línea marca la meta de 100%. Verde: cumple. Amarillo: desde 90%. Rojo: bajo 90%.',um=()=>1;
+ const deTxt=(a,b)=>(s,v)=>{const p=ver(s,b);return p==null?nf(v):`${nf(v)} <small>de ${nf(p)}</small>`};
+ const cumpl=(a,b)=>{const x=nac(a,ss),y=nac(b,ss);return x!=null&&y?pct(x/y):null};
+ const sn=['ctp','stp','dp','ta','tf','tg'],fila=(n,r,inf,s)=>`<tr><td>${n}</td>${inf?sn.map((k,i)=>`<td>${r[k]==null?(s?'<button class="lnk" data-ir="'+s+'|con">Faltan horas</button>':'Faltan horas'):nf(r[k],i>2?1:0)}</td>`).join(''):`<td colspan="6" class="iz">${boton(s,'acc')}</td>`}</tr>`;
+ const inf=ss.filter(s=>accInf(E.y,E.m,s)),R=sin(E.suc),hs=ss.map(s=>[s,D.hitos.filter(h=>h[0]===E.y&&h[1]===E.m&&h[2]===s)]);
+ const veh=s=>accInf(E.y,E.m,s)?D.veh.filter(v=>v[0]===E.y&&(E.modo==='mes'?v[1]===E.m:v[1]<=E.m)&&v[2]===s).length:undefined;
+ const cos=nac('RES_COS',ss);
+ return `<div class="rejilla">`+
+ bloque('Programa SSOMA',`Cumplimiento promedio. ${per()}`,t('PRG_PCT',pct),barras({id:'PRG_PCT',pct:1,sem:1,meta:um}),semTxt+'<br>'+antes('Programa','% Cumplimiento',1))+
+ bloque('Actividades de Liderazgo',`Realizadas de programadas. ${per()}`,cumpl('LID_REA','LID_PRG'),barras({id:'LID_REA',txt:deTxt('LID_REA','LID_PRG')}),antes('Liderazgo','Realizadas'))+
+ bloque('Reportabilidad de incidentes',`Incidentes reportados. ${per()}`,t('INC_REP'),barras({id:'INC_REP'}),antes('Reportabilidad','Incidentes reportados'))+
+ bloque('Capacitaciones',`Horas hombre. ${per()}`,t('CAP_HH'),barras({id:'CAP_HH',meta:s=>E.modo==='mes'?undefined:metaDe('CAP_HH',s)}),(E.modo==='mes'?'':'La línea marca la meta anual de cada sucursal.<br>')+antes('Capacitaciones','HH de capacitación'))+
+ bloque('Visitas SSOMA a clientes',`Realizadas de programadas. ${per()}`,cumpl('VIS_REA','VIS_PRG'),barras({id:'VIS_REA',txt:deTxt('VIS_REA','VIS_PRG')}),antes('Visitas','Realizadas'))+
+ bloque('Vigilancia de ambiente y salud',`Cumplimiento promedio del plan. ${per()}`,t('VIG_PCT',pct),barras({id:'VIG_PCT',pct:1,sem:1,meta:um}),antes('Vigilancia','% Cumplimiento plan',1))+
+ bloque('Inspecciones SSOMA',`Resultado promedio. ${per()}`,t('INS_PCT',pct),barras({id:'INS_PCT',pct:1,sem:1,meta:um}),antes('Inspecciones','% Resultado',1))+
+ bloque('Personas acreditadas',`Se alimenta del panel de Acreditaciones. ${per()}`,t('ACR_ACR'),barras({id:'ACR_ACR',panel:'acr'}),antes('Acreditaciones','Personas acreditadas'))+
+ bloque('Gestión de residuos',`Toneladas generadas. ${per()}`,t('RES_TON'),barras({id:'RES_TON',dec:2}),(cos!=null?`Costo del período: <b>${nf(cos,1)} M$</b><br>`:'')+antes('Residuos','Cantidad generada'))+
+ bloque('Siniestralidad de vehículos',`Siniestros registrados. ${per()}`,inf.length?nf(inf.reduce((a,s)=>a+veh(s),0)):null,barras({get:veh,panel:'acc'}),antes('Vehículos','Siniestros'))+
+ bloque('Siniestralidad',`Calculada desde el listado de accidentados. ${per()}`,null,`<div class="tabla"><table><thead><tr><th>Sucursal</th><th>CTP</th><th>STP</th><th>Días perdidos</th><th>Tasa accidentalidad</th><th>Tasa frecuencia</th><th>Tasa gravedad</th></tr></thead><tbody>${ss.map(s=>fila(SUC[s],sin(s),accInf(E.y,E.m,s),s)).join('')}${!E.suc&&inf.length===ss.length?fila('<b>Nacional</b>',R,true):''}</tbody></table></div>`,'CTP: con tiempo perdido. STP: sin tiempo perdido. Accidentalidad: por cada 100 trabajadores. Frecuencia y gravedad: por millón de horas trabajadas.',1)+
+ bloque(`Hitos y focos de ${MES[E.m-1].toLowerCase()}`,'Lo informado por cada sucursal.',null,`<div class="hitos">${hs.map(([s,h])=>`<div><h4>${SUC[s]}</h4>${h.length?h.map(x=>`<p><b>${x[3]==='Foco próximo'?'Foco':'Hito'}:</b> ${esc(x[4])}</p>`).join(''):boton(s,'con')}</div>`).join('')}</div>`,'',1)+`</div>`}
+function columnas(a){const mx=Math.max(1,...a.map(x=>x.v||0));return `<div class="cols" role="img" aria-label="${esc(a.map(x=>x.n+': '+(x.v==null?'sin datos':x.v)).join(', '))}">${a.map(x=>`<div class="${x.on?'on':''}" title="${x.n}: ${x.v==null?'sin datos':nf(x.v)}"><b>${x.v==null?'':nf(x.v)}</b><i style="height:${x.v==null?0:x.v/mx*82}%"></i><span>${x.n}</span></div>`).join('')}</div>`}
+function pAcr(){if(E.suc==='MAT')return '<div class="vacio"><h2>Casa Matriz no informa acreditaciones</h2><p>Elija otra sucursal en el mapa.</p></div>';
+ const ss=lista().filter(s=>s!=='MAT'),n=id=>nac(id,ss,'mes'),a=n('ACR_ACR'),te=n('ACR_TEC'),c=n('ACR_CLI'),ce=n('ACR_CER'),tot=n('ACR_TOT'),v=x=>x==null?'Sin datos':nf(x),raz=(x,y)=>s=>{const p=ver(s,x,'mes'),q=ver(s,y,'mes');return p==null||!q?undefined:p/q};
+ const evo=[];for(let k=11;k>=0;k--){let q=E.y*12+E.m-1-k,y=Math.floor(q/12),m=q%12+1;const z=ss.map(s=>val(y,m,s,'ACR_ACR')).filter(x=>x!=null);evo.push({n:MES[m-1].slice(0,3)+(m===1||k===11?' '+String(y).slice(2):''),v:z.length?z.reduce((p,q)=>p+q,0):null,on:!k})}
+ const mt=`${MES[E.m-1]} ${E.y}`;
+ return `<div class="kpis"><div class="kpi"><small>Técnicos acreditados</small><b>${v(a)}</b><small>de ${v(te)} técnicos</small></div><div class="kpi"><small>Técnicos acreditados en el mes</small><b>${a!=null&&te?pct(a/te):'Sin datos'}</b><small>sobre la dotación</small></div><div class="kpi"><small>Clientes con contrato vigente</small><b>${v(c)}</b><small>${mt}</small></div><div class="kpi"><small>Clientes que requirieron certificación</small><b>${v(ce)}</b><small>${ce!=null&&c?pct(ce/c)+' de los clientes':''}</small></div>${tot!=null?`<div class="kpi"><small>Acreditaciones realizadas</small><b>${v(tot)}</b><small>${mt}</small></div>`:''}</div><div class="rejilla">`+
+ bloque('Técnicos acreditados',`Cantidad por sucursal. ${mt}`,a!=null?nf(a):null,barras({n:5,get:s=>ver(s,'ACR_ACR','mes'),panel:'acr',txt:(s,x)=>`${nf(x)} <small>de ${nf(ver(s,'ACR_TEC','mes')||0)}</small>`}))+
+ bloque('Porcentaje de técnicos acreditados',`Acreditados sobre la dotación. ${mt}`,a!=null&&te?pct(a/te):null,barras({n:5,get:raz('ACR_ACR','ACR_TEC'),pct:1,panel:'acr'}))+
+ bloque('Certificaciones a clientes',`Clientes que requirieron certificación laboral. ${mt}`,ce!=null?nf(ce):null,barras({n:5,get:s=>ver(s,'ACR_CER','mes'),panel:'acr',txt:(s,x)=>`${nf(x)} <small>de ${nf(ver(s,'ACR_CLI','mes')||0)}</small>`}))+
+ bloque('Porcentaje de certificaciones',`Certificaciones sobre clientes vigentes. ${mt}`,ce!=null&&c?pct(ce/c):null,barras({n:5,get:raz('ACR_CER','ACR_CLI'),pct:1,panel:'acr'}))+
+ bloque('Técnicos acreditados mes a mes',`Últimos 12 meses. ${E.suc?SUC[E.suc]:'Nacional'}`,null,columnas(evo),'',1)+'</div>'}
+function pAcc(){const R=sin(E.suc),ss=lista(),c=casos(E.suc).slice().sort((a,b)=>b[1]-a[1]),falt=ss.filter(s=>!accInf(E.y,E.m,s));
+ const an=[2021,2022,2023,2024,2025,2026];for(let y=2027;y<=HY;y++)an.push(y);
+ const cl={};c.forEach(a=>cl[a[4]]=(cl[a[4]]||0)+1);const ord=Object.entries(cl).sort((a,b)=>b[1]-a[1]),mx=Math.max(1,...ord.map(x=>x[1]));
+ const g=k=>s=>accInf(E.y,E.m,s)?sin(s)[k]:undefined;let det;
+ if(DET){const f=DET.filter(x=>+x[1].slice(0,4)===E.y&&(E.modo==='mes'?+x[1].slice(5,7)===E.m:+x[1].slice(5,7)<=E.m)&&(!E.suc||x[2]===E.suc)).sort((a,b)=>a[1]<b[1]?1:-1);
+  det=`<div class="tabla"><table><thead><tr><th>Fecha</th><th class="iz">Nombre</th><th class="iz">Sucursal</th><th class="iz">Descripción</th><th class="iz">Clasificación</th><th>Días</th><th></th></tr></thead><tbody>${f.map(x=>`<tr><td>${x[1].split('-').reverse().join('-')}</td><td class="iz">${esc(x[5])}</td><td class="iz">${SUC[x[2]]||''}</td><td class="iz w">${esc(x[6])}</td><td class="iz">${esc(x[7])}</td><td>${nf(x[8])}</td><td><button class="lnk" data-edit="${esc(x[0])}">Actualizar</button></td></tr>`).join('')}</tbody></table></div>`}
+ else det=c.length?`<div class="tabla"><table><thead><tr><th>Mes</th><th class="iz">Sucursal</th><th class="iz">Personal</th><th class="iz">Clasificación</th><th>Días perdidos</th></tr></thead><tbody>${c.map(a=>`<tr><td>${MES[a[1]-1]}</td><td class="iz">${SUC[a[2]]}</td><td class="iz">${a[3]}</td><td class="iz">${esc(a[4])}${a[7]==='Sí'?' (fatal)':''}</td><td>${nf(a[5])}</td></tr>`).join('')}</tbody></table></div>`:`<p>No hay casos registrados en este período.</p>`;
+ return `<div class="kpis"><div class="kpi"><small>Con tiempo perdido (CTP)</small><b class="${R.ctp?'al':''}">${R.ctp}</b><small>${per()}</small></div><div class="kpi"><small>Sin tiempo perdido (STP)</small><b>${R.stp}</b><small>${per()}</small></div><div class="kpi"><small>Días perdidos</small><b class="${R.dp?'al':''}">${nf(R.dp)}</b><small>${E.modo==='mes'?'casos del mes':'incluye arrastre'}</small></div><div class="kpi"><small>Trayecto</small><b>${R.tray}</b><small>no suman a siniestralidad</small></div><div class="kpi"><small>Total de casos</small><b>${R.tot}</b><small>todas las clasificaciones</small></div></div>`+(falt.length?`<div class="nota ojo" style="margin-bottom:18px">Faltan datos de ${MES[E.m-1].toLowerCase()} de: ${falt.map(s=>SUC[s]).join(', ')}.</div>`:'')+`<div class="rejilla">`+
+ bloque('Accidentes con tiempo perdido',`Por sucursal. ${per()}`,R.ctp,barras({get:g('ctp'),panel:'acc'}))+
+ bloque('Días perdidos',`Por sucursal. ${per()}`,nf(R.dp),barras({get:g('dp'),panel:'acc'}))+
+ bloque('Casos por clasificación',per(),R.tot,ord.length?ord.map(([k,n])=>`<div class="fila" style="grid-template-columns:170px minmax(0,1fr) auto"><span>${esc(k)}</span><div class="pista"><i style="width:${n/mx*100}%"></i></div><span class="v">${n}</span></div>`).join(''):'<p>Sin casos en este período.</p>')+
+ bloque('Accidentes CTP por año',`${E.suc?SUC[E.suc]:'Nacional'}. Incluye enfermedades profesionales acogidas.`,null,columnas(an.map(y=>({n:y,v:D.acc.filter(a=>a[0]===y&&a[8]==='Sí'&&(!E.suc||a[2]===E.suc)).length,on:y===E.y}))))+
+ bloque('Listado de casos',DET?'Información confidencial. No compartir.':'Sin nombres, para proteger los datos de salud de las personas.',null,det,DET?'<button class="lnk" data-det="0">Ocultar nombres</button>':'<button class="lnk" data-det="1">Ver nombres y descripción (solo Francia y Juan)</button>',1)+'</div>'}
+
+/* ---------- carga ---------- */
+const dlg=$('#dlg'),C=$('#dC');let W={},sucio=false;
+function abrir(d){W=Object.assign({y:null},d);if(!W.y){const q=new Date(HY,HM-2,1);W.y=q.getFullYear();W.m=q.getMonth()+1}sucio=false;if(!dlg.open)dlg.showModal();SES?inicio():clave()}
+function cerrar(){if(sucio&&!confirmaSalir)return salirSinGuardar();dlg.close();pintar()}
+let confirmaSalir=false;
+function salirSinGuardar(){const n=document.createElement('div');n.className='nota ojo';n.id='sal';n.innerHTML='<b>Hay datos sin guardar.</b><div class="acc" style="margin-top:10px"><button class="btn" id="s1">Seguir editando</button><button class="btn sec" id="s2">Salir sin guardar</button></div>';if($('#sal'))return $('#sal').scrollIntoView({block:'center'});C.prepend(n);C.parentElement.scrollTop=0;$('#s1').onclick=()=>n.remove();$('#s2').onclick=()=>{sucio=false;dlg.close();pintar()};$('#s1').focus()}
+function pag(t,h){$('#dTit').textContent=t;C.innerHTML=h;dlg.scrollTop=0;const f=C.querySelector('[autofocus]');f?f.focus():$('#dTit').focus()}
+const mal=(m,el)=>{let e=$('#err');if(!e){e=document.createElement('div');e.id='err';e.className='nota mal';e.setAttribute('role','alert');(el||C).prepend(e)}e.textContent=m;e.scrollIntoView({block:'center'})};
+function clave(msg){pag('Subir datos',`${msg?`<div class="nota ojo">${esc(msg)}</div>`:''}<form id="fc"><h3>Ingrese su clave</h3><p>Con la clave se abre la carga de su sucursal.</p><div class="grande" style="max-width:420px;margin-top:14px"><label class="sr" for="cl">Clave</label><input id="cl" type="password" autocomplete="current-password" autofocus></div><button type="button" class="lnk" id="vc">Mostrar clave</button><div class="acc"><button class="btn" id="en">Entrar</button></div></form>`);
+ $('#vc').onclick=()=>{const i=$('#cl'),p=i.type==='password';i.type=p?'text':'password';$('#vc').textContent=p?'Ocultar clave':'Mostrar clave';i.focus()};
+ $('#fc').onsubmit=async e=>{e.preventDefault();const b=$('#en'),k=$('#cl').value;if(!k)return mal('Escriba su clave.');b.disabled=true;b.textContent='Revisando';try{const r=await pedir({accion:'entrar',clave:k});SES={token:r.token,p:r.perfil};if(W.det){dlg.close();return nombres()}if(!SES.p.todas)W.s=SES.p.sucursales[0];inicio()}catch(x){b.disabled=false;b.textContent='Entrar';mal(x.message);$('#cl').select()}}}
+const tar={con:'Consolidado',acr:'Acreditaciones',acc:'Accidentados'};
+const pend=s=>Object.values(tar).filter(p=>['falta','parcial'].includes(estado(p,W.y,W.m,s)));
+function selPer(){const ys=[];for(let y=HY;y>=2023;y--)ys.push(y);const mx=W.y===HY?HM:12;return `<div class="per"><div><label for="wm">Mes</label><select id="wm">${MES.map((n,i)=>i<mx?`<option value="${i+1}" ${i+1===W.m?'selected':''}>${n}</option>`:'').join('')}</select></div><div><label for="wy">Año</label><select id="wy">${ys.map(y=>`<option ${y===W.y?'selected':''}>${y}</option>`).join('')}</select></div></div>`}
+function onPer(){$('#wm').onchange=e=>{W.m=+e.target.value;inicio()};$('#wy').onchange=e=>{W.y=+e.target.value;if(W.y===HY)W.m=Math.min(W.m,HM);inicio()}}
+function inicio(){sucio=false;if(!SES)return clave();if(W.s&&!SES.p.sucursales.includes(W.s)){W.s=SES.p.sucursales[0];W.t=null}
+ if(W.s&&W.t){const t=W.t;W.t=null;if(!(t==='acr'&&W.s==='MAT'))return t==='acc'?accIni():form(t)}
+ if(!W.s){pag('Hola, '+SES.p.nombre,`<h3>1. Elija el mes</h3>${selPer()}<h3 style="margin-top:24px">2. Elija la sucursal</h3><div class="op">${SES.p.sucursales.map(s=>{const n=pend(s).length;return `<button data-s="${s}"><b>${SUC[s]}</b><small class="${n?'fal':'ok'}">${n?(n===1?'Falta 1 parte':'Faltan '+n+' partes'):'Al día'}</small></button>`}).join('')}</div>`);onPer();C.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{W.s=b.dataset.s;inicio()});return}
+ const st=p=>({ok:'<small class="ok">Al día. Puede corregir.</small>',falta:'<small class="fal">Falta subir</small>',parcial:'<small class="fal">Incompleto</small>'}[estado(p,W.y,W.m,W.s)]);
+ pag(SUC[W.s],`<h3>1. Elija el mes</h3>${selPer()}<h3 style="margin-top:24px">2. ¿Qué quiere subir?</h3><div class="op"><button data-t="con"><b>Consolidado del mes</b>${st('Consolidado')}</button>${W.s!=='MAT'?`<button data-t="acr"><b>Acreditaciones</b>${st('Acreditaciones')}</button>`:''}<button data-t="acc"><b>Accidentes</b>${st('Accidentados')}</button><button data-t="veh"><b>Siniestro de vehículo</b><small>Solo si ocurrió uno</small></button></div>${SES.p.todas?'<div class="acc"><button class="btn sec" id="cam">Cambiar de sucursal</button></div>':''}`);
+ onPer();C.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>({con:()=>form('con'),acr:()=>form('acr'),acc:accIni,veh:veh})[b.dataset.t]());if($('#cam'))$('#cam').onclick=()=>{W.s=null;inicio()}}
+const num=t=>{t=String(t).trim().replace(/\s/g,'');if(!t)return null;if(/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(t))t=t.replace(/\./g,'');t=t.replace(',','.');return /^\d+(\.\d+)?$/.test(t)?+t:NaN};
+const mp=()=>W.m===1?{y:W.y-1,m:12}:{y:W.y,m:W.m-1};
+function form(t){const s=W.s,ids=idsDe(tar[t],s),per=`${MES[W.m-1]} de ${W.y}`,hay=ids.some(i=>val(W.y,W.m,s,i)!=null);let sec='';
+ const h=ids.map(id=>{const c=CAT[id],v=val(W.y,W.m,s,id),p=mp(),ant=val(p.y,p.m,s,id),ay=/^Encabezado|^Interp/.test(c.def)?'':c.def.replace(/ En los comentarios:.*$/,'').replace(/ Base de .*$/,'').replace(/^Base de la tasa.*$/,'Promedio de trabajadores del mes.').replace(/^Base de TF.*$/,'Horas trabajadas por todo el personal en el mes.').replace(/^Interpretación.*$/,'').replace(/ Ítem agregado.*$/,'').replace(/ Debe ingresarse.*$/,' En millones de pesos.');
+  let o=c.sec!==sec?`<h3 class="secc">${esc((sec=c.sec).replace(/^\d+\. /,''))}</h3>`:'';
+  if(c.u==='1/0')return o+`<div class="campo"><div class="lab">${esc(c.nom.replace(/ \(.*/,''))}</div><div class="rad"><label><input type="radio" name="${id}" value="1" ${v===1?'checked':''}>Sí</label><label><input type="radio" name="${id}" value="0" ${v===0?'checked':''}>No</label></div></div>`;
+  return o+`<div class="campo"><label for="i_${id}">${esc(c.nom)}<span class="ay">${esc(ay)}</span></label><div><div class="ent"><input id="i_${id}" data-id="${id}" inputmode="decimal" autocomplete="off" value="${v==null?'':nf(c.u==='%'?v*100:v,4).replace(/\./g,'')}"><em>${{'%':'%','N°':'',HH:'HH',TON:'ton','M$':'M$'}[c.u]||''}</em></div><div class="cal" data-cal="${id}"></div>${c.regla==='ÚLTIMO'&&ant!=null&&v==null?`<div style="text-align:right"><button type="button" class="lnk" data-rep="${id}" data-v="${ant}">Igual que el mes pasado (${nf(ant)})</button></div>`:''}</div></div>`}).join('');
+ const ht=k=>{const x=D.hitos.find(z=>z[0]===W.y&&z[1]===W.m&&z[2]===s&&z[3]===k);return x?x[4]:''};
+ pag(`${t==='con'?'Consolidado':'Acreditaciones'}: ${SUC[s]}`,`<form id="fm2" novalidate><div class="nota"><b>${per}.</b> Escriba solo lo del mes. El acumulado se calcula solo.</div>${hay?'<div class="nota ojo" style="margin-top:10px">Este mes ya tiene datos. Si cambia alguno, se le avisará antes de reemplazarlo.</div>':''}${h}${t==='con'?`<h3 class="secc">Hitos y focos</h3><div class="campo lleno"><label for="hi">Hito relevante del mes<span class="ay">Lo más importante que ocurrió. No escriba nombres de personas.</span></label><textarea id="hi" rows="2" maxlength="400">${esc(ht('Hito relevante'))}</textarea></div><div class="campo lleno"><label for="fo">Foco del próximo mes</label><textarea id="fo" rows="2" maxlength="400">${esc(ht('Foco próximo'))}</textarea></div>`:''}<div class="campo lleno"><label for="ob">Observación (opcional)</label><textarea id="ob" rows="2" maxlength="500"></textarea></div><div class="fijo acc"><button class="btn" id="gu">Guardar</button><button type="button" class="btn sec" id="vo">Volver</button></div></form>`);
+ const cal=i=>{const id=i.dataset.id,c=CAT[id],e=C.querySelector(`[data-cal="${id}"]`),v=num(i.value),k=c.u==='%'?100:1;if(c.regla!=='SUMA'){e.textContent='';return}const a=W.m>1?acum(W.y,W.m-1,s,id)||0:0;let fm=0;for(let q=1;q<W.m;q++)if(val(W.y,q,s,id)==null)fm++;e.innerHTML=`Llevaba ${nf(a,2)}${fm?` (${fm===1?'falta 1 mes':'faltan '+fm+' meses'})`:''}${v!=null&&!isNaN(v)?`, quedará en <b>${nf(a+v,2)}</b>`:''}`};
+ C.querySelectorAll('[data-id]').forEach(i=>{cal(i);i.oninput=()=>{cal(i);i.removeAttribute('aria-invalid')}});$('#fm2').addEventListener('input',()=>sucio=true);
+ C.querySelectorAll('[data-rep]').forEach(b=>b.onclick=()=>{const i=$('#i_'+b.dataset.rep);i.value=String(b.dataset.v).replace('.',',');sucio=true;b.remove()});
+ $('#vo').onclick=()=>sucio?volver():inicio();
+ $('#fm2').onsubmit=e=>{e.preventDefault();const v={},raro=[];for(const i of C.querySelectorAll('[data-id]')){const c=CAT[i.dataset.id],x=num(i.value);if(x==null)continue;if(isNaN(x)||(c.u==='N°'&&x%1)){i.setAttribute('aria-invalid','true');mal(`Revise "${c.nom}": escriba solo un número${c.u==='N°'?' entero':''}.`);i.focus();return}if(c.u==='%'&&x>200){mal(`Revise "${c.nom}": no puede pasar de 200%.`);i.focus();return}
+   v[c.id]=c.u==='%'?Math.round(x*100)/10000:x;const pv=[];for(let k=1;k<=6;k++){let q=W.y*12+W.m-1-k;const z=val(Math.floor(q/12),q%12+1,s,c.id);if(z)pv.push(z)}if(pv.length>2&&v[c.id]!==val(W.y,W.m,s,c.id)){const mx=Math.max(...pv);if(v[c.id]>mx*2.5&&v[c.id]-mx>4)raro.push(`${c.nom}: escribió ${nf(x,2)} y lo máximo de los últimos meses fue ${nf(mx,2)}.`)}
+   if(c.u==='%'&&x<=1.5&&x>0)raro.push(`${c.nom}: escribió ${nf(x,2)}%. Si quiso decir ${nf(x*100)}%, corríjalo.`)}
+  C.querySelectorAll('input[type=radio]:checked').forEach(r=>v[r.name]=+r.value);
+  const g=(a,b)=>v[a]!=null&&v[b]!=null&&v[a]>v[b]&&raro.push(`${CAT[a].sec.replace(/^\d+\. /,'')}: hay más ${CAT[a].nom.toLowerCase()} que ${CAT[b].nom.toLowerCase()}.`);g('ACR_ACR','ACR_TEC');g('ACR_CER','ACR_CLI');
+  const o={accion:'guardarMes',sucursal:s,anio:W.y,mes:W.m,valores:v,comentario:$('#ob').value.trim(),hitos:t==='con'?{hito:$('#hi').value.trim(),foco:$('#fo').value.trim()}:{}};
+  if(!Object.keys(v).length&&!o.hitos.hito&&!o.hitos.foco)return mal('Escriba al menos un dato antes de guardar.');
+  raro.length?capa(`<h3>Revise antes de guardar</h3><ul>${raro.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p>¿Está correcto?</p>`,'Sí, está correcto','Corregir',()=>enviar(o)):enviar(o)}}
+function volver(){capa('<h3>Hay datos sin guardar</h3><p>Si vuelve ahora, se perderán.</p>','Volver sin guardar','Seguir editando',()=>inicio())}
+/** Pregunta sobre el formulario sin perder lo escrito. */
+function capa(h,si,no,fn){const f=[...C.children];f.forEach(x=>x.hidden=true);const d=document.createElement('div');d.innerHTML=h+`<div class="acc"><button class="btn rojo" id="cs">${si}</button><button class="btn sec" id="cn">${no}</button></div>`;C.append(d);dlg.scrollTop=0;const at=()=>{d.remove();f.forEach(x=>x.hidden=false)};$('#cn').onclick=at;$('#cs').onclick=()=>{at();fn()};$('#cn').focus();return at}
+const fv=(c,v)=>c.unidad==='texto'?esc(v||'(vacío)'):c.unidad==='%'?pct(v):c.unidad==='1/0'?(+v?'Sí':'No'):nf(v,2);
+async function enviar(o){const b=$('#gu');if(b){b.disabled=true;b.textContent='Guardando'}const e0=$('#err');if(e0)e0.remove();
+ try{const r=await pedir(o);
+  if(r.existe){if(b){b.disabled=false;b.textContent='Guardar'}
+   if(!r.conflictos.length)return capa('<h3>Este registro ya existe</h3><p>Los datos son iguales a los que ya estaban guardados.</p>','Guardar de todas formas','Volver',()=>enviar(Object.assign({},o,{confirmar:true})));
+   return capa(`<div class="nota ojo"><b>${r.conflictos.length===1?'Este dato ya existe':'Estos datos ya existen'}.</b> Si acepta, se reemplazará lo que estaba guardado.</div><div class="tabla" style="margin-top:14px"><table><thead><tr><th>Dato</th><th>Guardado</th><th>Nuevo</th></tr></thead><tbody>${r.conflictos.map(c=>`<tr><td class="w">${esc(c.nombre)}</td><td class="${c.unidad==='texto'?'iz w':''}">${fv(c,c.anterior)}</td><td class="${c.unidad==='texto'?'iz w':''}"><b>${fv(c,c.nuevo)}</b></td></tr>`).join('')}</tbody></table></div>${r.nuevos?`<p>Además se guardarán ${r.nuevos} datos nuevos.</p>`:''}`,'Sí, reemplazar','No, volver',()=>enviar(Object.assign({},o,{confirmar:true})))}
+  sucio=false;listo(r,o)}
+ catch(x){if(b){b.disabled=false;b.textContent='Guardar'}if(x.cod==='SESION'){SES=null;return capa(`<div class="nota ojo">${esc(x.message)}</div><label for="rc" style="display:block;margin-top:12px">Clave</label><input id="rc" type="password" style="max-width:360px"><p id="rm" style="color:var(--rojo)"></p>`,'Entrar y guardar','Volver',()=>{}),reentrar(o)}mal(x.message)}}
+function reentrar(o){const s=$('#cs'),v=$('#cn').onclick;s.onclick=async()=>{try{const r=await pedir({accion:'entrar',clave:$('#rc').value});SES={token:r.token,p:r.perfil};v();enviar(o)}catch(e){$('#rm').textContent=e.message}};$('#rc').focus()}
+async function listo(r,o){let av='';try{const x=await pedir();indexar(x.data);if(DET&&o.accion==='accidente'){DET=(await pedir({accion:'detalle'})).filas}}catch(e){av='<p>El panel se actualizará cuando vuelva a abrir la página.</p>'}
+ const s=o.sucursal||o.datos.sucursal,q=pend(s),k=Object.keys(tar).find(z=>tar[z]===q[0]),y=o.anio||+o.datos.fecha.slice(0,4),m=o.mes||+o.datos.fecha.slice(5,7);Object.assign(E,{y,m});
+ const ot=SES.p.sucursales.filter(z=>z!==s&&pend(z).length),n={con:'Consolidado',acr:'Acreditaciones',acc:'Accidentes'};
+ pag('Datos guardados',`<div class="nota bien"><b>Listo. ${r.guardados===0?'No había cambios que guardar.':`Se ${r.guardados===1?'guardó 1 dato':'guardaron '+r.guardados+' datos'} de ${SUC[s]}, ${MES[m-1].toLowerCase()} ${y}.`}</b>${r.reemplazados?` ${r.reemplazados===1?'1 reemplazó un dato anterior':r.reemplazados+' reemplazaron datos anteriores'}.`:''}</div>${av}<div class="acc">${o.accion==='accidente'&&!o.datos.id?'<button class="btn" id="n0">Registrar otro accidente</button>':''}${k?`<button class="btn" id="n1">Seguir con ${n[k]}</button>`:ot.length?`<button class="btn" id="n2">Seguir con ${SUC[ot[0]]}</button>`:''}<button class="btn sec" id="n3">Subir otra cosa</button><button class="btn sec" id="n4">Ver el panel</button></div>`);
+ W.s=s;if($('#n0'))$('#n0').onclick=()=>accForm();if($('#n1'))$('#n1').onclick=()=>{W.t=k;inicio()};if($('#n2'))$('#n2').onclick=()=>{W.s=ot[0];W.t=null;inicio()};$('#n3').onclick=()=>{W.t=null;inicio()};$('#n4').onclick=()=>{E.per[E.tab]={y:E.y,m:E.m};dlg.close();pintar()}}
+function accIni(){const s=W.s,n=casos(s,'mes',W.y,W.m).length,p=`${MES[W.m-1].toLowerCase()} de ${W.y}`;
+ pag('Accidentes: '+SUC[s],`<h3>¿Hubo accidentes en ${p}?</h3>${n?`<p>Ya hay ${n===1?'1 caso registrado':n+' casos registrados'} en este mes.</p>`:''}<div class="op"><button id="a1"><b>Sí, registrar uno</b><small>Se ingresa un caso a la vez</small></button>${n||val(W.y,W.m,s,'ACC_MES')!=null?'':'<button id="a2"><b>No hubo accidentes</b><small>El mes queda al día</small></button>'}</div>${!n&&val(W.y,W.m,s,'ACC_MES')!=null?'<p>El mes ya está informado sin accidentes.</p>':''}<div class="acc"><button class="btn sec" id="vo">Volver</button></div>`);
+ $('#a1').onclick=()=>accForm();if($('#a2'))$('#a2').onclick=()=>enviar({accion:'guardarMes',sucursal:s,anio:W.y,mes:W.m,valores:{ACC_MES:1},comentario:'Mes informado sin accidentes'});$('#vo').onclick=inicio}
+const fmax=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const camp=(l,h,ay)=>`<div class="campo lleno"><label>${l}${ay?`<span class="ay">${ay}</span>`:''}${h}</label></div>`;
+function accForm(x){const f0=x?x[1]:`${W.y}-${String(W.m).padStart(2,'0')}-01`;
+ pag((x?'Actualizar caso: ':'Registrar accidente: ')+SUC[W.s],`<form id="fa" novalidate>${camp('Fecha',`<input type="date" id="af" max="${fmax()}" min="2021-01-01" value="${x?f0:''}">`)}${camp('Nombre de la persona',`<input id="an" maxlength="120" autocomplete="off" value="${x?esc(x[5]):''}">`)}<div class="campo"><div class="lab">¿Es trabajador de Linde?</div><div class="rad"><label><input type="radio" name="tp" value="Propio" ${!x||x[3]==='Propio'?'checked':''}>Sí</label><label><input type="radio" name="tp" value="Externo" ${x&&x[3]==='Externo'?'checked':''}>No, externo</label></div></div><div id="ce" hidden>${camp('Empresa',`<input id="ae" maxlength="80" value="${x?esc(x[4]):''}">`)}</div>${camp('¿Qué ocurrió?',`<textarea id="ad" rows="2" maxlength="400">${x?esc(x[6]):''}</textarea>`,'Por ejemplo: golpe en la mano al cambiar una rueda.')}${camp('Clasificación',`<select id="ac"><option value="">Elija una</option>${Object.entries(CLAS).map(([k,v])=>`<option value="${k}" ${x&&x[7]===k?'selected':''}>${v}</option>`).join('')}</select>`)}<div id="ep" hidden><div class="campo"><div class="lab">¿Fue acogida como enfermedad profesional?<span class="ay">Si fue acogida, cuenta en la siniestralidad.</span></div><div class="rad"><label><input type="radio" name="ea" value="1" ${x&&x[9]==='Sí'?'checked':''}>Sí</label><label><input type="radio" name="ea" value="0" ${x&&x[9]==='Sí'?'':'checked'}>No</label></div></div></div>${camp('Días perdidos en el año',`<input id="ap" inputmode="numeric" style="max-width:200px" value="${x?x[8]:'0'}">`,'Si aún no se conoce, deje 0 y actualice después.')}${x?'':`<div class="campo lleno"><label><input type="checkbox" id="at" style="width:22px;min-height:22px;vertical-align:middle;margin-right:8px">Accidente fatal</label></div>`}<div class="fijo acc"><button class="btn" id="gu">Guardar</button><button type="button" class="btn sec" id="vo">Volver</button></div></form>`);
+ const u=()=>{$('#ce').hidden=C.querySelector('[name=tp]:checked').value!=='Externo';$('#ep').hidden=$('#ac').value!=='Enfermedad profesional'};u();$('#fa').addEventListener('input',()=>{sucio=true;u()});
+ $('#vo').onclick=()=>x?cerrar():sucio?volver():accIni();
+ $('#fa').onsubmit=e=>{e.preventDefault();const d={sucursal:W.s,fecha:$('#af').value,nombre:$('#an').value.trim(),tipo:C.querySelector('[name=tp]:checked').value,empresa:$('#ae').value.trim(),descripcion:$('#ad').value.trim(),clasificacion:$('#ac').value,dias:num($('#ap').value)};
+  if(!d.fecha||d.fecha>fmax()){mal('Revise la fecha.');return $('#af').focus()}if(!d.nombre){mal('Escriba el nombre de la persona.');return $('#an').focus()}if(!d.descripcion){mal('Escriba brevemente qué ocurrió.');return $('#ad').focus()}if(!d.clasificacion){mal('Elija la clasificación.');return $('#ac').focus()}if(d.dias==null||isNaN(d.dias)||d.dias%1){mal('Los días perdidos deben ser un número entero.');return $('#ap').focus()}
+  if(d.clasificacion==='Enfermedad profesional')d.acogida=C.querySelector('[name=ea]:checked').value==='1';if(x)d.id=x[0];else d.fatal=$('#at').checked;
+  const o={accion:'accidente',datos:d};if(d.clasificacion==='CTP'&&!d.dias)return capa('<h3>Accidente con tiempo perdido y 0 días</h3><p>¿Los días aún no se conocen? Podrá actualizarlos después.</p>','Guardar con 0 días','Corregir',()=>enviar(o));enviar(o)}}
+function veh(){pag('Siniestro de vehículo: '+SUC[W.s],`<form id="fv" novalidate>${camp('Fecha',`<input type="date" id="vf" max="${fmax()}" min="2021-01-01">`)}${camp('Nombre del conductor','<input id="vn" maxlength="120" autocomplete="off">')}${camp('Tipo de evento',`<select id="vt"><option value="">Elija uno</option>${['Choque a tercero','Choque','Colisión por tercero','Atropello','Volcamiento','Robo o asalto','Daño a la propiedad','Otro'].map(o=>`<option>${o}</option>`).join('')}</select>`)}${camp('¿Qué ocurrió?','<textarea id="vd" rows="2" maxlength="400"></textarea>')}<div class="fijo acc"><button class="btn" id="gu">Guardar</button><button type="button" class="btn sec" id="vo">Volver</button></div></form>`);
+ $('#fv').addEventListener('input',()=>sucio=true);$('#vo').onclick=()=>sucio?volver():inicio();
+ $('#fv').onsubmit=e=>{e.preventDefault();const d={sucursal:W.s,fecha:$('#vf').value,nombre:$('#vn').value.trim(),tipoEvento:$('#vt').value,descripcion:$('#vd').value.trim()};if(!d.fecha||d.fecha>fmax())return mal('Revise la fecha.');if(!d.nombre)return mal('Escriba el nombre del conductor.');if(!d.tipoEvento)return mal('Elija el tipo de evento.');enviar({accion:'vehiculo',datos:d})}}
+async function nombres(){try{DET=(await pedir({accion:'detalle'})).filas;pintar()}catch(e){if(e.cod==='SESION'){SES=null;return abrir({det:1})}const a=$('#aviso');a.hidden=false;a.textContent=e.message;a.scrollIntoView()}}
+
+/* ---------- informe Word ---------- */
+function png(tit,filas,f){const h=34+filas.length*34,c=document.createElement('canvas'),k=2;c.width=620*k;c.height=h*k;const g=c.getContext('2d');g.scale(k,k);g.fillStyle='#fff';g.fillRect(0,0,620,h);g.font='600 14px "Segoe UI",Arial';g.fillStyle='#1D2730';g.fillText(tit,0,18);const mx=Math.max(...filas.map(x=>x[1]),f==='p'?1:1e-9);filas.forEach((x,i)=>{const y=34+i*34;g.font='14px "Segoe UI",Arial';g.fillStyle='#1D2730';g.fillText(x[0],0,y+17);g.fillStyle='#EDF1F4';g.fillRect(120,y+3,410,20);g.fillStyle='#00558C';g.fillRect(120,y+3,Math.max(2,410*x[1]/mx),20);g.fillStyle='#1D2730';g.font='600 14px "Segoe UI",Arial';g.fillText(f==='p'?pct(x[1]):nf(x[1],2),540,y+17)});const b=atob(c.toDataURL('image/png').split(',')[1]);return{data:Uint8Array.from(b,z=>z.charCodeAt(0)),w:560,h:Math.round(560*h/620)}}
+async function informe(tipo){
+ if(!D)return;if(!window.docx){await new Promise((ok,no)=>{const s=document.createElement('script');s.src='informe-word.js';s.onload=ok;s.onerror=()=>no(new Error('No se pudo cargar el archivo informe-word.js.'));document.head.append(s)})}
+ const X=window.docx,{y,m}=E,ss=lista(),alc=E.suc?SUC[E.suc]:'Nacional',mt=MES[m-1].toLowerCase()+' de '+y,o=[];
+ const P=(t,op={})=>new X.Paragraph(Object.assign({children:[new X.TextRun(t)],spacing:{after:120}},op)),H=(t,n=1)=>new X.Paragraph({text:t,heading:n===1?X.HeadingLevel.HEADING_1:X.HeadingLevel.HEADING_2,keepNext:true});
+ const cel=(t,o2={})=>new X.TableCell({children:[new X.Paragraph({keepNext:!!o2.k,alignment:o2.iz?X.AlignmentType.LEFT:X.AlignmentType.RIGHT,children:[new X.TextRun({text:String(t),bold:o2.b,color:o2.c,size:19})]})],shading:o2.f?{fill:o2.f,type:X.ShadingType.CLEAR,color:'auto'}:undefined,margins:{top:60,bottom:60,left:90,right:90},width:o2.w?{size:o2.w,type:X.WidthType.DXA}:undefined});
+ const T=(cab,fs)=>{const n=cab.length,w0=n>5?2100:2900,w=Math.floor((9360-w0)/(n-1)),ln={style:X.BorderStyle.SINGLE,size:4,color:'D5DDE3'};o.push(new X.Table({width:{size:w0+w*(n-1),type:X.WidthType.DXA},columnWidths:[w0,...Array(n-1).fill(w)],borders:{top:ln,bottom:ln,left:ln,right:ln,insideHorizontal:ln,insideVertical:ln},rows:[new X.TableRow({tableHeader:true,cantSplit:true,children:cab.map((c,i)=>cel(c,{b:1,c:'FFFFFF',f:'00558C',iz:!i,k:1,w:i?w:w0}))}),...fs.map((r,ri)=>new X.TableRow({cantSplit:true,children:r.map((c,i)=>cel(c,{k:fs.length<12&&ri<fs.length-1,iz:!i||r.t,b:r.b,w:i?w:w0}))}))]}),P('',{spacing:{after:100}}))};
+ const G=(t,fl,f)=>{fl=fl.filter(x=>x[1]!=null);if(fl.length<2||!fl.some(x=>x[1]))return;const i=png(t,fl,f);o.push(new X.Paragraph({spacing:{after:160},children:[new X.ImageRun({type:'png',data:i.data,transformation:{width:i.w,height:i.h},altText:{title:t,description:fl.map(x=>x[0]+': '+x[1]).join(', '),name:t}})]}))};
+ const z=(v,f)=>v==null?'Pendiente':f?f(v):nf(v,2),pend2=[];
+ const cas=(n,a,b)=>`${nf(n)} ${n===1?a:b}`;
+ const R=sin(E.suc,'acum'),accOk=ss.every(s=>accInf(y,m,s));
+ const sAcr=()=>{const s5=ss.filter(s=>s!=='MAT');o.push(H('Acreditaciones y certificaciones'));if(!s5.length)return o.push(P('Casa Matriz no informa acreditaciones.'));const g=id=>nac(id,s5,'mes'),a=g('ACR_ACR'),t=g('ACR_TEC'),c=g('ACR_CLI'),ce=g('ACR_CER');o.push(P(a==null?`No hay datos de acreditaciones cargados para ${mt}.`:`En ${mt} se acreditaron ${nf(a)} de ${nf(t)} técnicos (${pct(a/t)}). De ${nf(c)} clientes con contrato vigente, ${nf(ce)} requirieron certificación laboral (${pct(ce/c)}).`));
+  const v=(s,i)=>val(y,m,s,i),rz=(p,q)=>p==null||!q?null:p/q,f=s5.map(s=>[SUC[s],z(v(s,'ACR_CLI')),z(v(s,'ACR_CER')),z(rz(v(s,'ACR_CER'),v(s,'ACR_CLI')),pct),z(v(s,'ACR_TEC')),z(v(s,'ACR_ACR')),z(rz(v(s,'ACR_ACR'),v(s,'ACR_TEC')),pct)]);if(a!=null&&s5.length>1){const q=[ 'Total',nf(c),nf(ce),pct(ce/c),nf(t),nf(a),pct(a/t)];q.b=1;f.push(q)}T(['Sucursal','Clientes','Certif.','% certif.','Técnicos','Acredit.','% acred.'],f);G('Técnicos acreditados por sucursal',s5.map(s=>[SUC[s],v(s,'ACR_ACR')]))};
+ const tSin=()=>{const f=ss.map(s=>{const r=sin(s,'acum');return accInf(y,m,s)?[SUC[s],r.ctp,r.stp,nf(r.dp),z(r.ta,x=>nf(x,1)),z(r.tf,x=>nf(x,1)),z(r.tg,x=>nf(x,1))]:[SUC[s],...Array(6).fill('Pendiente')]});if(ss.length>1&&accOk){const q=['Nacional',R.ctp,R.stp,nf(R.dp),z(R.ta,x=>nf(x,1)),z(R.tf,x=>nf(x,1)),z(R.tg,x=>nf(x,1))];q.b=1;f.push(q)}T(['Sucursal','CTP','STP','Días perdidos','T. accid.','T. frec.','T. grav.'],f)};
+ const sAcc=()=>{o.push(H('Accidentados'));o.push(P(`Entre enero y ${mt} se registran ${cas(R.ctp,'accidente con tiempo perdido','accidentes con tiempo perdido')} (CTP), ${cas(R.stp,'accidente sin tiempo perdido','accidentes sin tiempo perdido')} (STP) y ${cas(R.dp,'día perdido','días perdidos')}.${accOk?'':' La información está incompleta: hay sucursales pendientes.'}`));tSin();
+  const c=casos(E.suc,'acum').slice().sort((a,b)=>a[1]-b[1]);if(c.length){o.push(H('Casos registrados',2));T(['Mes','Sucursal','Personal','Clasificación','Días perdidos'],c.map(a=>Object.assign([MES[a[1]-1],SUC[a[2]],a[3],a[4]+(a[7]==='Sí'?' (fatal)':''),nf(a[5])],{t:1})));o.push(P('El listado no incluye nombres, para proteger los datos de salud de las personas.'))}
+  o.push(P('Tasa de accidentalidad: accidentes por cada 100 trabajadores. Tasas de frecuencia y gravedad: accidentes y días perdidos por cada millón de horas trabajadas.'))};
+ const sCon=sinT=>{o.push(H('Consolidado Nacional SSOMA'));o.push(P(`Valores acumulados de enero a ${mt}. Los porcentajes corresponden al promedio de los meses informados.`));
+  const A=(s,i)=>aplica(i,s)?z(ver(s,i,'acum'),CAT[i].u==='%'?pct:null):'No aplica',N=(i)=>z(nac(i,ss,'acum'),CAT[i].u==='%'?pct:null);
+  const bl=(t,cols,ids,gr)=>{const s2=ss.filter(s=>ids.some(i=>aplica(i,s)));if(!s2.length)return;o.push(H(t,2));const f=s2.map(s=>[SUC[s],...ids.map(i=>A(s,i))]);if(s2.length>1){const q=['Nacional',...ids.map(N)];q.b=1;f.push(q)}T(['Sucursal',...cols],f);if(gr)G(t,s2.map(s=>[SUC[s],ver(s,ids[gr-1],'acum')]),CAT[ids[gr-1]].u==='%'?'p':0)};
+  bl('Cumplimiento de programas',['Programa SSOMA','Vigilancia','Inspecciones'],['PRG_PCT','VIG_PCT','INS_PCT'],1);bl('Actividades de Liderazgo y visitas a clientes',['Liderazgo progr.','Liderazgo realiz.','Visitas progr.','Visitas realiz.'],['LID_PRG','LID_REA','VIS_PRG','VIS_REA']);bl('Incidentes reportados',['Incidentes'],['INC_REP'],1);bl('Horas de capacitación',['HH'],['CAP_HH'],1);bl('Gestión de residuos',['Toneladas','Costo (M$)'],['RES_TON','RES_COS'],1);
+  if(sinT){o.push(H('Siniestralidad',2));tSin()}
+  const h=D.hitos.filter(x=>x[0]===y&&x[1]===m&&ss.includes(x[2]));if(h.length){o.push(H('Hitos y focos del mes',2));ss.forEach(s=>h.filter(x=>x[2]===s).forEach(x=>o.push(new X.Paragraph({bullet:{level:0},children:[new X.TextRun({text:`${SUC[s]}, ${x[3].toLowerCase()}: `,bold:true}),new X.TextRun(x[4])]}))))}};
+ const ps={general:['Acreditaciones','Accidentados','Consolidado'],acr:['Acreditaciones'],acc:['Accidentados'],con:['Consolidado']}[tipo];ps.forEach(p=>ss.forEach(s=>{const e=estado(p,y,m,s);if(e==='falta'||e==='parcial')pend2.push([p,SUC[s],e==='falta'?'Sin datos':'Incompleto'])}));
+ const tt={general:'Informe general SSOMA',acr:'Informe de acreditaciones y certificaciones',acc:'Informe de accidentados',con:'Informe del Consolidado Nacional SSOMA'}[tipo];
+ o.push(new X.Paragraph({text:tt,heading:X.HeadingLevel.TITLE}),P(`Linde High Lift Chile S.A. | ${alc} | ${MES[m-1]} de ${y}`),P(`Emitido el ${new Date().toLocaleDateString('es-CL')}`));
+ if(pend2.length){o.push(P(`Atención: este informe tiene información pendiente. El detalle está al final.`))}
+ if(tipo==='general'||tipo==='acr')sAcr();if(tipo==='general'||tipo==='acc')sAcc();if(tipo==='general'||tipo==='con')sCon(tipo==='con');
+ if(pend2.length){o.push(H('Información pendiente'));T(['Panel','Sucursal','Estado'],pend2)}
+ const f='Segoe UI',hd=(s,c,a,b)=>({run:{size:s,bold:true,color:c,font:f},paragraph:{spacing:{before:a,after:b}}});
+ const doc=new X.Document({creator:'Panel SSOMA Linde',title:tt,styles:{default:{document:{run:{font:f,size:22}},title:hd(40,'AA0020',0,80),heading1:hd(30,'AA0020',320,120),heading2:hd(25,'00558C',240,100)}},sections:[{properties:{page:{size:{width:12240,height:15840},margin:{top:1200,bottom:1100,left:1440,right:1440}}},footers:{default:new X.Footer({children:[new X.Paragraph({alignment:X.AlignmentType.RIGHT,children:[new X.TextRun({size:18,color:'55626D',children:['SSOMA Linde High Lift Chile | Página ',X.PageNumber.CURRENT,' de ',X.PageNumber.TOTAL_PAGES]})]})]})},children:o}]});
+ const b=await X.Packer.toBlob(doc),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`${tt} ${alc} ${y}-${String(m).padStart(2,'0')}.docx`.replace(/ /g,'_').normalize('NFD').replace(/[\u0300-\u036f]/g,'');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+
+/* ---------- eventos ---------- */
+document.addEventListener('click',e=>{const t=e.target.closest('[data-tab],[data-suc],[data-modo],[data-ir],[data-det],[data-edit],[data-inf]');if(!e.target.closest('.menu')){$('#mInf').hidden=true;$('#bInf').setAttribute('aria-expanded','false')}if(!t)return;const d=t.dataset;
+ if(d.inf){$('#mInf').hidden=true;const b=$('#bInf');b.disabled=true;b.textContent='Creando informe';informe(d.inf).catch(x=>{const a=$('#aviso');a.hidden=false;a.textContent='No se pudo crear el informe. '+x.message}).finally(()=>{b.disabled=false;b.textContent='Crear informe'});return}
+ if(!D)return;
+ if(d.tab){E.per[E.tab]={y:E.y,m:E.m};E.tab=d.tab;Object.assign(E,E.per[d.tab]);pintar()}
+ else if('suc'in d){E.suc=E.suc===d.suc?'':d.suc;pintar()}
+ else if(d.modo){E.modo=d.modo;pintar()}
+ else if(d.ir){const[s,p]=d.ir.split('|');abrir({s,t:p,y:E.y,m:E.m})}
+ else if(d.det){if(d.det==='0'){DET=null;pintar()}else SES?nombres():abrir({det:1})}
+ else if(d.edit){const x=DET.find(q=>q[0]===d.edit);W={s:x[2],y:+x[1].slice(0,4),m:+x[1].slice(5,7)};sucio=false;dlg.showModal();accForm(x)}});
+document.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('g[data-suc]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();const s=g.dataset.suc;g.dispatchEvent(new MouseEvent('click',{bubbles:true}));const n=document.querySelector(`g[data-suc="${s}"]`);n&&n.focus()}if(e.key==='Escape')$('#mInf').hidden=true});
+document.addEventListener('change',e=>{if(e.target.id==='fm')E.m=+e.target.value;else if(e.target.id==='fy'){E.y=+e.target.value;if(E.y===HY)E.m=Math.min(E.m,HM)}else return;pintar();$('#'+e.target.id).focus()});
+$('#bInf').onclick=()=>{const m=$('#mInf');m.hidden=!m.hidden;$('#bInf').setAttribute('aria-expanded',String(!m.hidden))};
+$('#bSub').onclick=()=>D&&abrir({});$('#dX').onclick=cerrar;dlg.addEventListener('cancel',e=>{e.preventDefault();cerrar()});
+cargar();
+</script>
+</body>
+</html>
